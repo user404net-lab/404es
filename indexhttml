@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Security System</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+
+body{
+background:black;
+color:#00ff00;
+font-family:monospace;
+margin:0;
+padding:20px;
+text-align:center;
+}
+
+#logo{
+font-size:60px;
+font-weight:bold;
+color:#00ff00;
+letter-spacing:8px;
+margin-bottom:20px;
+}
+
+#screen{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:black;
+overflow:auto;
+padding-top:40px;
+}
+
+#bar{
+width:100%;
+background:#222;
+height:20px;
+margin-top:10px;
+}
+
+#progress{
+height:20px;
+width:0%;
+background:#00ff00;
+}
+
+input,button{
+padding:10px;
+font-size:16px;
+margin-top:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="screen">
+
+<div id="logo">ESFAM</div>
+
+<h2>SECURITY SYSTEM INITIALIZING...</h2>
+
+<div id="log"></div>
+
+<div id="bar">
+<div id="progress"></div>
+</div>
+
+<div id="unlock" style="display:none;">
+<p>DEVICE LOCKED</p>
+<input type="password" id="pw" placeholder="Enter password">
+<br>
+<button onclick="unlock()">Unlock</button>
+<p id="msg"></p>
+</div>
+
+</div>
+
+<!-- suara alarm -->
+<audio id="alarm">
+<source src="https://actions.google.com/sounds/v1/alarms/alarm_clock.ogg" type="audio/ogg">
+</audio>
+
+<script>
+
+let teks=[
+"Connecting to server...",
+"Scanning system files...",
+"Checking security...",
+"Encrypting data...",
+"Locking device..."
+];
+
+let i=0;
+
+function log(){
+if(i<teks.length){
+document.getElementById("log").innerHTML+=teks[i]+"<br>";
+i++;
+setTimeout(log,1000);
+}
+}
+
+log();
+
+let p=0;
+
+function progress(){
+if(p<=100){
+document.getElementById("progress").style.width=p+"%";
+p++;
+setTimeout(progress,50);
+}else{
+
+document.getElementById("unlock").style.display="block";
+
+startAlarm();
+
+}
+}
+
+progress();
+
+function startAlarm(){
+
+// suara
+document.getElementById("alarm").play();
+
+// getar HP
+if(navigator.vibrate){
+navigator.vibrate([500,300,500,300,500]);
+}
+
+}
+
+function unlock(){
+
+let pw=document.getElementById("pw").value;
+
+if(pw==="3412"){
+
+alert("😆 PRANK SELESAI!");
+
+document.getElementById("screen").style.display="none";
+
+}else{
+
+document.getElementById("msg").innerHTML="Wrong password!";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
